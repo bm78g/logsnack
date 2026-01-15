@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "LogSnack",
+  "version": "1.0.0",
+  "description": "Capture console logs, errors, and network requests as notifications.",
+  "permissions": [
+    "notifications",
+    "storage",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "world": "MAIN",
+      "css": ["content.css"]
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["createSnackbar.js"],
+      "world": "ISOLATED"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/icons/*.png"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
